@@ -1,0 +1,232 @@
+{
+  "steps": {
+    "1_load": {
+      "fake_csv_columns": [
+        "title",
+        "text",
+        "subject",
+        "date"
+      ],
+      "true_csv_columns": [
+        "title",
+        "text",
+        "subject",
+        "date"
+      ],
+      "fake_csv_dtypes": {
+        "title": "str",
+        "text": "str",
+        "subject": "str",
+        "date": "str"
+      },
+      "true_csv_dtypes": {
+        "title": "str",
+        "text": "str",
+        "subject": "str",
+        "date": "str"
+      },
+      "fake_raw_count": 23481,
+      "true_raw_count": 21417,
+      "total_raw_count": 44898,
+      "label_mapping": {
+        "0": "Real News",
+        "1": "Fake News"
+      },
+      "combined_shape": [
+        44898,
+        5
+      ],
+      "label_distribution_raw": {
+        "1": 23481,
+        "0": 21417
+      }
+    },
+    "2_clean": {
+      "records_before_cleaning": 44898,
+      "null_values_per_column": {
+        "title": 0,
+        "text": 0,
+        "subject": 0,
+        "date": 0,
+        "label": 0
+      },
+      "empty_title_count": 0,
+      "empty_text_count": 631,
+      "empty_both_title_and_text": 0,
+      "empty_text_in_fake": 630,
+      "empty_text_in_real": 1,
+      "garbled_chars_in_title": 0,
+      "garbled_chars_in_text": 0,
+      "url_corrupted_date_rows": 9,
+      "corrupted_date_indices": [
+        9358,
+        15507,
+        15508,
+        15839,
+        15840,
+        17432,
+        17433,
+        21869,
+        21870
+      ],
+      "corrupted_date_action": "Kept articles (text content is valid); date field ignored for these rows",
+      "removed_empty_both": 0,
+      "whitespace_stripped": "title and text columns",
+      "records_after_cleaning": 44898,
+      "records_removed_in_cleaning": 0
+    },
+    "3_dedup": {
+      "records_before_dedup": 44898,
+      "exact_row_duplicates": 211,
+      "content_duplicates_title_text": 5795,
+      "title_only_duplicates": 6170,
+      "text_only_duplicates": 6258,
+      "cross_class_text_conflicts": 0,
+      "records_removed_by_dedup": 5795,
+      "records_after_dedup": 39103,
+      "unique_content_fingerprints": 39103,
+      "class_distribution_after_dedup": {
+        "0": 21196,
+        "1": 17907
+      }
+    },
+    "4_preprocess": {
+      "near_duplicates_on_combined_clean": 276,
+      "records_after_clean_dedup": 38827,
+      "title_clean_stats": {
+        "field": "title_clean",
+        "empty_after_cleaning": 1,
+        "mean_word_count": 12.5,
+        "median_word_count": 12,
+        "min_word_count": 0,
+        "max_word_count": 44,
+        "mean_char_count": 74.6
+      },
+      "text_clean_stats": {
+        "field": "text_clean",
+        "empty_after_cleaning": 496,
+        "mean_word_count": 401.4,
+        "median_word_count": 369,
+        "min_word_count": 0,
+        "max_word_count": 8280,
+        "mean_char_count": 2329.4
+      },
+      "combined_clean_stats": {
+        "field": "combined_clean",
+        "empty_after_cleaning": 1,
+        "mean_word_count": 410.4,
+        "median_word_count": 379,
+        "min_word_count": 0,
+        "max_word_count": 8294,
+        "mean_char_count": 2383.8
+      },
+      "very_short_articles_lt_5_words": 3,
+      "short_article_action": "Kept in dataset; TF-IDF can handle sparse vectors. They represent edge cases the model should learn to handle.",
+      "reuters_mentions_before_cleaning": 21108,
+      "reuters_mentions_after_cleaning": 0,
+      "reuters_leakage_eliminated": "True",
+      "text_field_recommendation": "RECOMMENDED: Use 'combined_clean' (title + text) as the primary feature. This maximizes textual information, especially for the 630+ articles that have empty body text but valid headlines. Title-only and text-only fields are preserved for ablation experiments."
+    },
+    "5_final": {
+      "unique_labels": [
+        0,
+        1
+      ],
+      "total_clean_records": 38827,
+      "class_distribution": {
+        "Real (0)": 20926,
+        "Fake (1)": 17901
+      },
+      "class_percentages": {
+        "Real (0)": 53.9,
+        "Fake (1)": 46.1
+      },
+      "class_balance_ratio": 0.8554,
+      "imbalance_handling_needed": false
+    },
+    "6_split": {
+      "total_records_to_split": 38827,
+      "train_size": 27178,
+      "validation_size": 5824,
+      "test_size": 5825,
+      "train_pct": 70.0,
+      "validation_pct": 15.0,
+      "test_pct": 15.0,
+      "train_class_distribution": {
+        "0": 14648,
+        "1": 12530
+      },
+      "train_fake_pct": 46.1,
+      "validation_class_distribution": {
+        "0": 3139,
+        "1": 2685
+      },
+      "validation_fake_pct": 46.1,
+      "test_class_distribution": {
+        "0": 3139,
+        "1": 2686
+      },
+      "test_fake_pct": 46.11,
+      "train_val_fingerprint_overlap": 0,
+      "train_test_fingerprint_overlap": 0,
+      "val_test_fingerprint_overlap": 0,
+      "leakage_verification": "PASSED - Zero overlap across all splits"
+    },
+    "7_tfidf": {
+      "configuration": {
+        "preprocessor": "clean_news_text (from predictor.py)",
+        "stop_words": "english",
+        "stop_words_reason": "Removes common English words (the, is, at, etc.) that do not carry discriminative information for fake vs. real news classification.",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "ngram_reason": "Unigrams capture individual word frequencies. Bigrams capture two-word phrases like 'breaking news', 'anonymous source', 'according to', which may be more discriminative than individual words.",
+        "max_features": 50000,
+        "max_features_reason": "Limits vocabulary to the 50,000 most informative terms. Balances model capacity against overfitting risk. With ~39,000 documents, 50K features provides rich representation.",
+        "min_df": 3,
+        "min_df_reason": "Ignores terms appearing in fewer than 3 documents. Removes extremely rare words (typos, unique proper nouns) that would add noise without generalizing to unseen data.",
+        "sublinear_tf": true,
+        "sublinear_tf_reason": "Applies logarithmic dampening: tf -> 1 + log(tf). Prevents very long articles from dominating simply because they repeat the same words many times.",
+        "fitting_policy": "CRITICAL: The TF-IDF vectorizer MUST be fitted ONLY on the training set. Validation and test sets are transformed using the training vocabulary. This prevents information leakage from evaluation data into the feature space."
+      },
+      "train_total_word_tokens": 11201949,
+      "estimated_unique_tokens_from_sample": 42615,
+      "max_features_vs_unique_tokens": "50,000 max features from estimated 42,615+ unique tokens"
+    },
+    "8_save": {
+      "cleaned_dataset": "C:\\Users\\afsak\\OneDrive\\Desktop\\Fake_News_Detection\\dataset\\cleaned_dataset.csv",
+      "cleaned_dataset_size_bytes": 285030713,
+      "train_dataset": "C:\\Users\\afsak\\OneDrive\\Desktop\\Fake_News_Detection\\dataset\\train.csv",
+      "train_dataset_size_bytes": 200388997,
+      "validation_dataset": "C:\\Users\\afsak\\OneDrive\\Desktop\\Fake_News_Detection\\dataset\\validation.csv",
+      "validation_dataset_size_bytes": 42491451,
+      "test_dataset": "C:\\Users\\afsak\\OneDrive\\Desktop\\Fake_News_Detection\\dataset\\test.csv",
+      "test_dataset_size_bytes": 42150403
+    }
+  },
+  "warnings": [],
+  "metadata": {
+    "generated_at": "2026-11-09T19:41:32.349341",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "random_state": 42,
+    "original_files_modified": false
+  },
+  "tfidf_config": {
+    "preprocessor": "clean_news_text (from predictor.py)",
+    "stop_words": "english",
+    "stop_words_reason": "Removes common English words (the, is, at, etc.) that do not carry discriminative information for fake vs. real news classification.",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "ngram_reason": "Unigrams capture individual word frequencies. Bigrams capture two-word phrases like 'breaking news', 'anonymous source', 'according to', which may be more discriminative than individual words.",
+    "max_features": 50000,
+    "max_features_reason": "Limits vocabulary to the 50,000 most informative terms. Balances model capacity against overfitting risk. With ~39,000 documents, 50K features provides rich representation.",
+    "min_df": 3,
+    "min_df_reason": "Ignores terms appearing in fewer than 3 documents. Removes extremely rare words (typos, unique proper nouns) that would add noise without generalizing to unseen data.",
+    "sublinear_tf": true,
+    "sublinear_tf_reason": "Applies logarithmic dampening: tf -> 1 + log(tf). Prevents very long articles from dominating simply because they repeat the same words many times.",
+    "fitting_policy": "CRITICAL: The TF-IDF vectorizer MUST be fitted ONLY on the training set. Validation and test sets are transformed using the training vocabulary. This prevents information leakage from evaluation data into the feature space."
+  }
+}

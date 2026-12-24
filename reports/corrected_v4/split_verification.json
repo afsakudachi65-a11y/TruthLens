@@ -1,0 +1,38 @@
+{
+  "corrected_record_count": 38825,
+  "quarantined_record_count": 2,
+  "partition_counts": {
+    "train": {
+      "records": 27177,
+      "labels": {
+        "0": 14647,
+        "1": 12530
+      }
+    },
+    "validation": {
+      "records": 5824,
+      "labels": {
+        "0": 3139,
+        "1": 2685
+      }
+    },
+    "test": {
+      "records": 5824,
+      "labels": {
+        "0": 3139,
+        "1": 2685
+      }
+    }
+  },
+  "exact_cross_partition_groups": {
+    "title_clean": 0,
+    "text_clean": 0,
+    "combined_clean": 0
+  },
+  "near_body_cross_partition_pairs_at_0.80": 0,
+  "near_title_candidate_cross_partition_pairs_at_0.80": 94,
+  "mixed_label_retained_groups": 0,
+  "cross_partition_duplicate_groups": 0,
+  "original_source_splits_unchanged": true,
+  "status": "PASS"
+}

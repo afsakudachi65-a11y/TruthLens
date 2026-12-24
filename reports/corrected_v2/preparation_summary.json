@@ -1,0 +1,37 @@
+{
+  "generated_at_utc": "2026-11-12T13:24:17.554576+00:00",
+  "random_state": 42,
+  "label_mapping": {
+    "0": "Real",
+    "1": "Fake"
+  },
+  "source_row_count": 38827,
+  "retained_count": 38825,
+  "quarantined_count": 2,
+  "quarantined_record_ids": [
+    "test:004129",
+    "train:025686"
+  ],
+  "similarity": {
+    "near_body_method": "5-word-shingle Jaccard on HashingVectorizer features",
+    "near_title_method": "2-word-shingle Jaccard candidate report only",
+    "jaccard_threshold": 0.8,
+    "body_minimum_words": 20,
+    "title_minimum_words": 4,
+    "lsh_permutations": 64,
+    "lsh_bands": 16,
+    "lsh_rows_per_band": 4
+  },
+  "source_file_sha256": {
+    "dataset\\train.csv": "575c89cba6079ff31c21c9289317f3190725f4b0225291e3b3014f412a8fe7af",
+    "dataset\\validation.csv": "d201ebb31d7322ad0276be6e534f95d6aa336bb59370e4ea0ff7cacf382389e6",
+    "dataset\\test.csv": "d2033542e50d56f1493de4e058d9a29e244abe36991724cf77829e2aef5c209b"
+  },
+  "source_files_unchanged": true,
+  "group_count": 38584,
+  "multi_record_group_count": 175,
+  "edge_count": 425,
+  "body_near_edge_count": 121,
+  "title_near_candidate_count": 190,
+  "validation": "pending corrected-split verification"
+}

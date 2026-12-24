@@ -1,0 +1,26 @@
+{
+  "title_only": {
+    "feature_column": "title_clean",
+    "accuracy": 0.946771978021978,
+    "f1_macro": 0.9463206974408498,
+    "precision_macro": 0.9476381537404768,
+    "recall_macro": 0.9453692151896932,
+    "roc_auc": 0.9873254301177651
+  },
+  "text_only": {
+    "feature_column": "text_clean",
+    "accuracy": 0.984375,
+    "f1_macro": 0.9842685866694212,
+    "precision_macro": 0.984631379333289,
+    "recall_macro": 0.9839428040219667,
+    "roc_auc": 0.9984847325323333
+  },
+  "combined_title_text": {
+    "feature_column": "combined_clean",
+    "accuracy": 0.9874656593406593,
+    "f1_macro": 0.9873788532203602,
+    "precision_macro": 0.9878091913106973,
+    "recall_macro": 0.9869984925633719,
+    "roc_auc": 0.9989350058108389
+  }
+}

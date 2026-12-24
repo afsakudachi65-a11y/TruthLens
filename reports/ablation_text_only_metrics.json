@@ -1,0 +1,48 @@
+{
+  "model_name": "ablation_text_only",
+  "accuracy": 0.984375,
+  "roc_auc": 0.9984847325323333,
+  "precision_macro": 0.984631379333289,
+  "recall_macro": 0.9839428040219667,
+  "f1_macro": 0.9842685866694212,
+  "precision_weighted": 0.9844004344576675,
+  "recall_weighted": 0.984375,
+  "f1_weighted": 0.9843694460683414,
+  "confusion_matrix": [
+    [
+      3106,
+      33
+    ],
+    [
+      58,
+      2627
+    ]
+  ],
+  "classification_report": {
+    "Real": {
+      "precision": 0.9816687737041719,
+      "recall": 0.9894870978018477,
+      "f1-score": 0.9855624305886086,
+      "support": 3139.0
+    },
+    "Fake": {
+      "precision": 0.987593984962406,
+      "recall": 0.9783985102420857,
+      "f1-score": 0.9829747427502339,
+      "support": 2685.0
+    },
+    "accuracy": 0.984375,
+    "macro avg": {
+      "precision": 0.984631379333289,
+      "recall": 0.9839428040219667,
+      "f1-score": 0.9842685866694212,
+      "support": 5824.0
+    },
+    "weighted avg": {
+      "precision": 0.9844004344576675,
+      "recall": 0.984375,
+      "f1-score": 0.9843694460683414,
+      "support": 5824.0
+    }
+  }
+}

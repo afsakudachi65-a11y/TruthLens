@@ -1,0 +1,25 @@
+{
+  "best_model_name": "linear_svm",
+  "feature_column": "combined_clean",
+  "target_mapping": {
+    "0": "Real",
+    "1": "Fake"
+  },
+  "random_state": 42,
+  "training_data": "dataset\\corrected_v3",
+  "vectorizer": {
+    "type": "TfidfVectorizer",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 50000,
+    "min_df": 3,
+    "max_df": 0.95,
+    "sublinear_tf": true,
+    "fit_partition": "train"
+  },
+  "classifier_type": "<class 'sklearn.calibration.CalibratedClassifierCV'>",
+  "validation_macro_f1": 0.9901517415817086,
+  "test_metrics_file": "reports/corrected_v2/final_test_best_model_metrics.json"
+}

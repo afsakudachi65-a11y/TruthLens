@@ -1,0 +1,14 @@
+{
+  "total_records": 44898,
+  "fake_count": 23481,
+  "true_count": 21417,
+  "fake_pct": 52.29854336496058,
+  "true_pct": 47.70145663503943,
+  "fake_empty_text": 630,
+  "true_empty_text": 1,
+  "exact_duplicates": 209,
+  "title_text_duplicates": 5793,
+  "cross_class_conflicts": 1,
+  "reuters_in_true": 21378,
+  "reuters_in_fake": 322
+}
